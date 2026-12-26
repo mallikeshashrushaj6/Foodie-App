@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Online Food Delivery</title>
+    <link rel="stylesheet" href="style.css?v=foodie-home-6">
+</head>
+<body class="home-page">
+
+<header class="navbar">
+    <div class="logo">Foodie<span>.</span></div>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="restaurant.html">Partner with us</a>
+    </nav>
+
+    <div class="auth-actions" id="auth-actions">
+        <a class="auth-link" href="login.html">Log in</a>
+    </div>
+
+    <button class="cart-button" type="button" onclick="toggleCart()">
+        🛒 Cart <span id="cart-count">0</span>
+    </button>
+</header>
+
+<dialog class="location-dialog" id="delivery-location-dialog" aria-labelledby="delivery-location-title">
+    <div class="location-dialog-content">
+        <button class="close-btn" id="close-location-dialog" type="button" aria-label="Close location dialog">✕</button>
+        <h2 id="delivery-location-title">Set delivery location</h2>
+        <p>Enter your address or use GPS. GPS permission is requested only when you press the button. Your saved address and coordinates are sent with your order to its restaurant; no mapping service is used.</p>
+
+        <label for="delivery-address">Delivery address</label>
+        <textarea id="delivery-address" maxlength="300" autocomplete="street-address" placeholder="House or flat, street, area, city"></textarea>
+
+        <button class="use-gps-button" id="use-gps-location" type="button">Use my GPS location</button>
+        <p class="location-status" id="location-status" role="status" aria-live="polite"></p>
+        <p class="location-gps-details" id="location-gps-details" hidden></p>
+
+        <div class="location-dialog-actions">
+            <button class="clear-location-button" id="clear-delivery-location" type="button">Clear location</button>
+            <button class="primary-btn" id="save-delivery-location" type="button">Save location</button>
+        </div>
+    </div>
+</dialog>
+
+<div class="app-status" id="app-status" role="status" hidden></div>
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-food-art hero-food-art-left" aria-hidden="true">
+        <img src="Foodie images/biryani.jpg" alt="">
+    </div>
+    <div class="hero-food-art hero-food-art-right" aria-hidden="true">
+        <img src="Foodie images/pizza.jpg" alt="">
+    </div>
+
+    <div class="hero-content">
+        <p class="tagline">GOOD FOOD, GOOD MOOD</p>
+        <h1>Order food from your favourite places.</h1>
+        <p>Discover local dishes and get something delicious delivered.</p>
+
+        <div class="hero-search-row">
+            <button class="location hero-location-button" id="location-button" type="button" aria-haspopup="dialog" aria-controls="delivery-location-dialog">
+                <span class="hero-location-icon" aria-hidden="true">📍</span>
+                <span class="hero-location-copy">
+                    <span class="location-label">Delivering to</span>
+                    <strong id="delivery-location-label">Choose delivery location</strong>
+                    <small id="delivery-location-coordinates" hidden></small>
+                </span>
+                <span class="hero-location-chevron" aria-hidden="true">⌄</span>
+            </button>
+
+            <label class="search-box hero-search-box" for="search">
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search dishes or restaurants"
+                    autocomplete="off"
+                    aria-controls="restaurant-grid"
+                    aria-describedby="search-feedback"
+                >
+                <span aria-hidden="true">⌕</span>
+            </label>
+        </div>
+        <p class="search-feedback" id="search-feedback" role="status" aria-live="polite" hidden></p>
+    </div>
+</section>
+
+<section class="service-cards" aria-label="Foodie services">
+    <a class="service-card service-card-food" href="#restaurants">
+        <span class="service-card-kicker">ORDER IN</span>
+        <h2>Food delivery</h2>
+        <p>From your favourite local restaurants</p>
+        <span class="service-card-action">Browse menu <span aria-hidden="true">→</span></span>
+        <img src="Foodie images/biryani.jpg" alt="" loading="lazy">
+    </a>
+    <article class="service-card service-card-coming">
+        <span class="service-card-kicker">COMING SOON</span>
+        <h2>Foodie Fresh</h2>
+        <p>Everyday groceries, delivered with care</p>
+        <span class="service-card-icon" aria-hidden="true">🛒</span>
+        <span class="coming-soon-badge">Coming soon</span>
+    </article>
+    <article class="service-card service-card-coming">
+        <span class="service-card-kicker">COMING SOON</span>
+        <h2>Dine out</h2>
+        <p>Find a table for your next get-together</p>
+        <span class="service-card-icon" aria-hidden="true">🍽️</span>
+        <span class="coming-soon-badge">Coming soon</span>
+    </article>
+</section>
+
+<section class="categories section" id="categories">
+    <div class="section-heading">
+        <div>
+            <p class="section-kicker">PICK YOUR CRAVING</p>
+            <h2>Order our best food options</h2>
+        </div>
+        <div class="carousel-controls" id="food-carousel-controls" aria-label="Food categories carousel controls">
+            <button id="category-scroll-prev" type="button" aria-label="Scroll food categories left">←</button>
+            <button id="category-scroll-next" type="button" aria-label="Scroll food categories right">→</button>
+        </div>
+    </div>
+    <div class="category-list" id="category-list"></div>
+</section>
+
+<section class="grocery-preview section" aria-labelledby="grocery-title">
+    <div class="section-heading">
+        <div>
+            <p class="section-kicker">COMING SOON TO FOODIE</p>
+            <h2 id="grocery-title">Everyday groceries, all in one place</h2>
+            <p class="section-description">A preview of what we’re bringing to Foodie Fresh.</p>
+        </div>
+        <div class="grocery-heading-actions">
+            <span class="coming-soon-badge">Coming soon</span>
+            <div class="carousel-controls" id="grocery-carousel-controls" aria-label="Grocery categories carousel controls">
+                <button id="grocery-scroll-prev" type="button" aria-label="Scroll grocery categories left">←</button>
+                <button id="grocery-scroll-next" type="button" aria-label="Scroll grocery categories right">→</button>
+            </div>
+        </div>
+    </div>
+    <div class="grocery-category-list" id="grocery-category-list">
+        <div class="grocery-category">
+            <span aria-hidden="true">🥬</span>
+            <strong>Fresh vegetables</strong>
+        </div>
+        <div class="grocery-category">
+            <span aria-hidden="true">🍎</span>
+            <strong>Fresh fruits</strong>
+        </div>
+        <div class="grocery-category">
+            <span aria-hidden="true">🥛</span>
+            <strong>Dairy &amp; bread</strong>
+        </div>
+        <div class="grocery-category">
+            <span aria-hidden="true">🌾</span>
+            <strong>Rice &amp; dals</strong>
+        </div>
+        <div class="grocery-category">
+            <span aria-hidden="true">🫙</span>
+            <strong>Masalas</strong>
+        </div>
+        <div class="grocery-category">
+            <span aria-hidden="true">🫒</span>
+            <strong>Cooking oils</strong>
+        </div>
+    </div>
+</section>
+
+<section class="restaurants section" id="restaurants">
+    <div class="restaurant-heading">
+        <div>
+            <p class="section-kicker">A LITTLE SOMETHING FOR EVERYONE</p>
+            <h2>Popular near you</h2>
+            <p class="section-description">Tasty picks from local favourites.</p>
+            <p class="menu-data-note">Sample menu and prices: confirm details with each restaurant before accepting real orders.</p>
+        </div>
+        <label class="sort-control" for="sort-by">
+            <span>Sort by</span>
+            <select id="sort-by">
+                <option value="default">Default menu order</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="category-filters" id="category-filters" role="group" aria-label="Filter by category"></div>
+    <p class="results-count" id="results-count" aria-live="polite"></p>
+
+    <div class="restaurant-grid" id="restaurant-grid"></div>
+</section>
+
+<section class="section offers">
+    <div>
+        <p class="section-kicker">MADE FOR FOOD LOVERS</p>
+        <h2>Good meals, made easy.</h2>
+        <p>Find a favourite, add it to your cart, and place your order in a few simple steps.</p>
+    </div>
+    <a href="#restaurants" class="offers-link">Browse the menu <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="cities section" aria-labelledby="cities-title">
+    <div class="section-heading">
+        <div>
+            <p class="section-kicker">FOODIE AROUND INDIA</p>
+            <h2 id="cities-title">Popular cities</h2>
+            <p class="section-description">City examples only; restaurant delivery availability depends on your location.</p>
+        </div>
+    </div>
+    <div class="cities-grid" id="cities-grid">
+        <button class="city-card" type="button" data-city="Bengaluru">Order food online in Bengaluru</button>
+        <button class="city-card" type="button" data-city="Gurugram">Order food online in Gurugram</button>
+        <button class="city-card" type="button" data-city="Hyderabad">Order food online in Hyderabad</button>
+        <button class="city-card" type="button" data-city="Delhi">Order food online in Delhi</button>
+        <button class="city-card" type="button" data-city="Mumbai">Order food online in Mumbai</button>
+        <button class="city-card" type="button" data-city="Pune">Order food online in Pune</button>
+        <button class="city-card" type="button" data-city="Kolkata">Order food online in Kolkata</button>
+        <button class="city-card" type="button" data-city="Chennai">Order food online in Chennai</button>
+        <button class="city-card" type="button" data-city="Ahmedabad">Order food online in Ahmedabad</button>
+        <button class="city-card" type="button" data-city="Chandigarh">Order food online in Chandigarh</button>
+        <button class="city-card" type="button" data-city="Jaipur">Order food online in Jaipur</button>
+        <button class="show-cities-button" id="show-cities" type="button" aria-expanded="false">
+            <span id="show-cities-label">Show more</span>
+            <span id="show-cities-icon" aria-hidden="true">⌄</span>
+        </button>
+        <button class="city-card" type="button" data-city="Lucknow" data-extra-city hidden>Order food online in Lucknow</button>
+        <button class="city-card" type="button" data-city="Kochi" data-extra-city hidden>Order food online in Kochi</button>
+        <button class="city-card" type="button" data-city="Indore" data-extra-city hidden>Order food online in Indore</button>
+        <button class="city-card" type="button" data-city="Surat" data-extra-city hidden>Order food online in Surat</button>
+        <button class="city-card" type="button" data-city="Coimbatore" data-extra-city hidden>Order food online in Coimbatore</button>
+        <button class="city-card" type="button" data-city="Visakhapatnam" data-extra-city hidden>Order food online in Visakhapatnam</button>
+    </div>
+</section>
+</main>
+
+<div class="cart-overlay" id="cart-overlay">
+    <div class="cart-panel">
+        <button class="close-btn" onclick="toggleCart()">✕</button>
+        <h2>Your Cart</h2>
+        <p class="cart-help">Mix dishes from restaurants; checkout sends a separate order to each one.</p>
+        <p class="cart-status" id="cart-status" role="status" hidden></p>
+
+        <div id="cart-items"></div>
+
+        <button class="clear-cart-button" id="clear-cart" type="button">Clear cart</button>
+
+        <div class="cart-total">
+            Total: ₹<span id="cart-total">0</span>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Proceed to Checkout
+        </button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-brand">
+        <a class="logo" href="#home">Foodie<span>.</span></a>
+        <p>Good food, good mood.</p>
+        <small>© 2026 Foodie. All rights reserved.</small>
+    </div>
+    <div class="footer-column">
+        <h2>Explore</h2>
+        <a href="#home">Home</a>
+        <a href="#categories">Food options</a>
+        <a href="#restaurants">Restaurants</a>
+    </div>
+    <div class="footer-column">
+        <h2>For partners</h2>
+        <a href="restaurant.html">Restaurant dashboard</a>
+        <a href="login.html">Sign in</a>
+    </div>
+    <div class="footer-column">
+        <h2>More from Foodie</h2>
+        <span>Foodie Fresh <small>Coming soon</small></span>
+        <span>Dine out <small>Coming soon</small></span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="script.js?v=foodie-home-8"></script>
+</body>
+</html>

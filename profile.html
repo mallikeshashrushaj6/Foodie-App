@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My profile - Foodie</title>
+    <link rel="stylesheet" href="style.css?v=delivery-location-2">
+</head>
+<body class="profile-page">
+    <header class="navbar">
+        <a class="logo" href="index.html">Foodie<span>.</span></a>
+        <a class="auth-link" href="index.html">Back to menu</a>
+    </header>
+
+    <main class="profile-main">
+        <div class="profile-heading">
+            <p class="section-kicker">YOUR ACCOUNT</p>
+            <h1>My profile</h1>
+            <p>Manage your details and keep track of recent orders.</p>
+        </div>
+
+        <div class="profile-grid">
+            <section class="profile-card" aria-labelledby="profile-details-title">
+                <div class="profile-identity">
+                    <div class="profile-avatar" id="profile-avatar" aria-hidden="true">F</div>
+                    <div>
+                        <h2 id="profile-display-name">Foodie user</h2>
+                        <p id="profile-contact"></p>
+                        <p class="profile-account-type" id="profile-account-type"></p>
+                    </div>
+                </div>
+
+                <form id="profile-form">
+                    <h2 id="profile-details-title">Personal details</h2>
+                    <label for="full-name">Name</label>
+                    <input id="full-name" name="full-name" type="text" maxlength="100" autocomplete="name">
+                    <button class="primary-btn profile-save" id="profile-save" type="submit">Save changes</button>
+                </form>
+                <p class="profile-status" id="profile-status" role="status" aria-live="polite"></p>
+                <button class="auth-link profile-signout" id="profile-signout" type="button">Sign out</button>
+            </section>
+
+            <section class="orders-card" id="orders" aria-labelledby="orders-title">
+                <div class="orders-heading">
+                    <div>
+                        <p class="section-kicker">YOUR FOODIE ACTIVITY</p>
+                        <h2 id="orders-title">My orders</h2>
+                    </div>
+                    <div class="orders-actions">
+                        <button class="orders-refresh" id="refresh-orders" type="button">Refresh</button>
+                        <a href="index.html#restaurants">Browse menu <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <p class="orders-status" id="orders-status" role="status"></p>
+                <div class="order-list" id="order-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="profile.js?v=delivery-location-2"></script>
+</body>
+</html>

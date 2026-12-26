@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie restaurant partner</title>
+    <link rel="stylesheet" href="style.css?v=partner-portal-1">
+</head>
+<body class="restaurant-page">
+    <header class="navbar">
+        <a class="logo" href="restaurant.html">Foodie<span>.</span><small> partner</small></a>
+        <div class="restaurant-header-actions">
+            <a class="auth-link" href="index.html">Customer menu</a>
+            <button class="auth-link" id="restaurant-signout" type="button">Sign out</button>
+        </div>
+    </header>
+
+    <main class="restaurant-dashboard">
+        <section class="partner-application-panel" id="partner-application-panel" hidden>
+            <div class="partner-page-heading">
+                <p class="section-kicker">RESTAURANT PARTNER</p>
+                <h1>Bring your restaurant to Foodie</h1>
+                <p>Apply to manage your menu and customer orders. A Foodie admin reviews every application.</p>
+            </div>
+
+            <div class="partner-management-card">
+                <h2>Restaurant application</h2>
+                <p class="partner-card-intro">Use the contact details that our team can use to verify your restaurant.</p>
+                <p class="partner-application-status" id="partner-application-status" role="status" hidden></p>
+                <form class="partner-form" id="partner-application-form">
+                    <label for="application-restaurant-name">Restaurant name</label>
+                    <input id="application-restaurant-name" name="restaurant_name" type="text" minlength="2" maxlength="120" required>
+
+                    <label for="application-contact-name">Your name</label>
+                    <input id="application-contact-name" name="contact_name" type="text" minlength="2" maxlength="100" required>
+
+                    <label for="application-contact-phone">Contact phone</label>
+                    <input id="application-contact-phone" name="contact_phone" type="tel" minlength="5" maxlength="30" required>
+
+                    <label for="application-cuisine">Cuisine</label>
+                    <input id="application-cuisine" name="cuisine_type" type="text" minlength="2" maxlength="80" placeholder="For example, South Indian" required>
+
+                    <label for="application-address">Restaurant address</label>
+                    <textarea id="application-address" name="restaurant_address" rows="3" minlength="5" maxlength="300" required></textarea>
+
+                    <button class="partner-primary-button" type="submit">Submit application</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="restaurant-partner-dashboard" hidden>
+            <div class="restaurant-dashboard-heading">
+                <div>
+                    <p class="section-kicker">RESTAURANT PARTNER</p>
+                    <h1 id="restaurant-name">Restaurant dashboard</h1>
+                    <p>Manage your dishes and keep customers updated as orders are prepared.</p>
+                </div>
+                <button class="refresh-orders" id="refresh-orders" type="button">Refresh orders</button>
+            </div>
+
+            <p class="restaurant-dashboard-status app-status" id="restaurant-dashboard-status" role="status" hidden></p>
+
+            <div class="partner-summary-grid" aria-label="Restaurant sales summary">
+                <article class="partner-summary-card">
+                    <span>Total orders</span>
+                    <strong id="summary-order-count">0</strong>
+                </article>
+                <article class="partner-summary-card">
+                    <span>New orders</span>
+                    <strong id="summary-new-orders">0</strong>
+                </article>
+                <article class="partner-summary-card">
+                    <span>Order value*</span>
+                    <strong id="summary-order-value">₹0</strong>
+                </article>
+            </div>
+            <p class="partner-summary-note">*Order value excludes rejected and cancelled orders. This is not a payment or payout balance.</p>
+
+            <section class="partner-management-card partner-menu-management" aria-labelledby="partner-menu-heading">
+                <div class="partner-section-heading">
+                    <div>
+                        <h2 id="partner-menu-heading">Your menu</h2>
+                        <p>Add dishes or update their details and availability.</p>
+                    </div>
+                    <button class="partner-primary-button" id="add-menu-item" type="button">Add dish</button>
+                </div>
+
+                <p class="partner-menu-status" id="partner-menu-status" role="status" hidden></p>
+                <form class="partner-form menu-item-form" id="menu-item-form" hidden>
+                    <h3 id="menu-item-form-heading">Add a dish</h3>
+                    <input id="menu-item-id" name="item_id" type="hidden">
+
+                    <label for="menu-item-name">Dish name</label>
+                    <input id="menu-item-name" name="name" type="text" minlength="2" maxlength="120" required>
+
+                    <label for="menu-item-category">Category</label>
+                    <input id="menu-item-category" name="category" type="text" minlength="2" maxlength="80" placeholder="For example, Biryani" required>
+
+                    <label for="menu-item-price">Price (₹)</label>
+                    <input id="menu-item-price" name="price" type="number" min="1" max="1000000" step="1" required>
+
+                    <label class="partner-availability-option" for="menu-item-available">
+                        <input id="menu-item-available" name="is_available" type="checkbox" checked>
+                        Available to order
+                    </label>
+
+                    <div class="partner-form-actions">
+                        <button class="partner-primary-button" type="submit">Save dish</button>
+                        <button class="partner-secondary-button" id="cancel-menu-item" type="button">Cancel</button>
+                    </div>
+                </form>
+                <div class="partner-menu-list" id="partner-menu-list"></div>
+            </section>
+
+            <div class="partner-section-heading partner-orders-heading">
+                <div>
+                    <h2>Orders</h2>
+                    <p>Accept or reject new orders, then update accepted orders through preparation and delivery.</p>
+                </div>
+            </div>
+            <div class="restaurant-order-list" id="restaurant-order-list"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="restaurant.js?v=partner-portal-1"></script>
+</body>
+</html>
